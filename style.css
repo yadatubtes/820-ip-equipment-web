@@ -1,0 +1,16 @@
+/* ---------- P3: พื้นฐาน ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Sarabun", Tahoma, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+}
+
+.site-header {
+  background: #1f4e79;
+  padding: 12px 24px;
+}
