@@ -9,5 +9,6 @@ import { Equipment } from '../models/equipment';
 })
 export class EquipmentCard {
   item = input.required<Equipment>();
+  inCart = input(false);
   add = output<Equipment>();
 }

@@ -12,9 +12,13 @@
   }
   <button
     class="btn"
-    [disabled]="item().status === 'borrowed'"
+    [disabled]="item().status === 'borrowed' || inCart()"
     (click)="add.emit(item())"
   >
-    เพิ่มในรายการยืม
+    @if (inCart()) {
+      อยู่ในรายการแล้ว
+    } @else {
+      เพิ่มในรายการยืม
+    }
   </button>
 </article>

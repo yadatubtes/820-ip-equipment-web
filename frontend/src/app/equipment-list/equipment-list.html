@@ -1,19 +1,42 @@
 <h1>{{ title }}</h1>
 
-<div class="toolbar">
-  <input
-    #search
-    type="search"
-    placeholder="ค้นหาชื่ออุปกรณ์..."
-    (input)="keyword = search.value"
-  >
-  <span class="summary">ว่าง {{ availableCount }} / ทั้งหมด {{ equipments.length }}</span>
-</div>
+<div class="layout">
+  <div>
+    <div class="toolbar">
+      <input
+        #search
+        type="search"
+        placeholder="ค้นหาชื่ออุปกรณ์..."
+        (input)="keyword = search.value"
+      >
+      <span class="summary">ว่าง {{ availableCount }} / ทั้งหมด {{ equipments.length }}</span>
+    </div>
 
-<section class="card-grid">
-  @for (item of filtered; track item.id) {
-    <app-equipment-card [item]="item" (add)="onAdd($event)" />
-  } @empty {
-    <p class="message">ไม่พบอุปกรณ์ที่ค้นหา</p>
-  }
-</section>
+    <section class="card-grid">
+      @for (item of filtered; track item.id) {
+        <app-equipment-card
+          [item]="item"
+          [inCart]="isInCart(item)"
+          (add)="onAdd($event)"
+        />
+      } @empty {
+        <p class="message">ไม่พบอุปกรณ์ที่ค้นหา</p>
+      }
+    </section>
+  </div>
+
+  <aside class="cart">
+    <h2>รายการที่จะยืม ({{ cartCount() }})</h2>
+    @for (item of cart(); track item.id) {
+      <div class="cart-item">
+        <span>{{ item.name }}</span>
+        <button class="link" (click)="remove(item)">ลบ</button>
+      </div>
+    } @empty {
+      <p class="empty">ยังไม่มีรายการ กด "เพิ่มในรายการยืม" ที่การ์ด</p>
+    }
+    @if (cartCount() > 0) {
+      <button class="btn" (click)="clear()">ล้างรายการ</button>
+    }
+  </aside>
+</div>
