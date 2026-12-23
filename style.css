@@ -123,3 +123,8 @@ border-radius: 6px;
 flex: 1;
 min-width: 200px;
 }
+/* ---------- W02-P4: สรุปจำ นวน ---------- */
+.summary {
+color: #555;
+font-weight: bold;
+}
