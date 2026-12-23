@@ -1,10 +1,22 @@
 <h1>{{ title }}</h1>
 
-<p>ว่าง {{ availableCount }} / ทั้งหมด {{ equipments.length }}</p>
+<div class="toolbar">
+  <input
+    #search
+    type="search"
+    placeholder="ค้นหาชื่ออุปกรณ์..."
+    (input)="keyword = search.value"
+  >
+  <span class="summary">ว่าง {{ availableCount }} / ทั้งหมด {{ equipments.length }}</span>
+</div>
 
 <section class="card-grid">
-  @for (item of equipments; track item.id) {
-    <article class="card" [title]="'รหัสอุปกรณ์ ' + item.id">
+  @for (item of filtered; track item.id) {
+    <article
+      class="card"
+      [title]="'รหัสอุปกรณ์ ' + item.id"
+      [class.is-borrowed]="item.status === 'borrowed'"
+    >
       <h2>{{ item.name }}</h2>
       <p class="category">หมวด: {{ item.category }}</p>
       @if (item.status === 'available') {
@@ -14,6 +26,8 @@
         <span class="status borrowed">ถูกยืม</span>
         <button class="btn" (click)="toggle(item)">คืน</button>
       }
-    </article>
+      </article>
+  } @empty {
+    <p class="message">ไม่พบอุปกรณ์ที่ค้นหา</p>
   }
 </section>
