@@ -104,3 +104,22 @@ body {
     gap: 8px;
   }
 }
+/* ---------- W02-P3: แถบค้นหา ---------- */
+.toolbar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px;
+margin-bottom: 16px;
+}
+.toolbar input,
+.toolbar select {
+padding: 8px 12px;
+font: inherit;
+border: 1px solid #c5ced8;
+border-radius: 6px;
+}
+.toolbar input {
+flex: 1;
+min-width: 200px;
+}
