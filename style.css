@@ -143,3 +143,13 @@ cursor: pointer;
 .btn:hover {
 background: #163a5a;
 }
+/* ---------- W03-P1: ข้อความสถานะ ---------- */
+.message {
+grid-column: 1 / -1;
+padding: 32px;
+text-align: center;
+color: #666;
+background: white;
+border: 1px dashed #c5ced8;
+border-radius: 8px;
+}

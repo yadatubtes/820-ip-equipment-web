@@ -1,16 +1,16 @@
-// ---------- P1: ข้อมูลอุปกรณ์ ----------
-const equipments = [
-{ id: 1, name: "กล้อง Canon EOS R50", category: "กล้อง", status:
-"available" },
-{ id: 2, name: "ขาตั้งกล้อง", category: "กล้อง", status: "borrowed" },
-{ id: 3, name: "โปรเจกเตอร์ Epson", category: "นำเสนอ", status:
-"available" },
-{ id: 4, name: "ไมโครโฟนไร้สาย", category: "เสียง", status: "available" },
-{ id: 5, name: "Arduino Uno Kit", category: "อิเล็กทรอนิกส์", status:
-"borrowed" },
-{ id: 6, name: "โน้ตบุ๊ก", category: "คอมพิวเตอร์", status: "available" },
-];
-console.table(equipments);
+// ---------- W03-P1: โหลดข้อมูลจากไฟล์ JSON ----------
+let equipments = [];
+function showMessage(text) {
+const message = document.createElement("p");
+message.className = "message";
+message.textContent = text;
+grid.replaceChildren(message);
+}
+async function loadEquipments() {
+showMessage("กำ ลังโหลด...");
+const response = await fetch("data/equipment.json");
+equipments = await response.json();
+}
 // ---------- P2: สร้างการ์ดจากข้อมูล ----------
 const grid = document.querySelector("#card-grid");
 function createCard(item) {
@@ -51,6 +51,7 @@ updateSummary(result);
 // ---------- P4: กรองตามหมวด และนับจำ นวน ----------
 const categorySelect = document.querySelector("#category");
 const summary = document.querySelector("#summary");
+function fillCategories() {
 const categories = [...new Set(equipments.map((item) =>
 item.category))];
 categories.forEach((name) => {
@@ -59,6 +60,7 @@ option.value = name;
 option.textContent = name;
 categorySelect.append(option);
 });
+}
 function updateSummary(list) {
 const available = list.reduce((count, item) => (item.status ===
 "available" ? count + 1 : count), 0);
@@ -89,5 +91,10 @@ if (data[item.id]) item.status = data[item.id];
 });
 }
 // ---------- เริ่มทำ งาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) ----------
+async function start() {
+await loadEquipments();
 loadStatus();
+fillCategories();
 applyFilters();
+}
+start();
