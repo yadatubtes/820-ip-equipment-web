@@ -3,13 +3,10 @@
   [title]="'รหัสอุปกรณ์ ' + item().id"
   [class.is-borrowed]="item().status === 'borrowed'"
 >
+  <p class="code">{{ 'eq-00' + item().id | uppercase }}</p>
   <h2>{{ item().name }}</h2>
   <p class="category">หมวด: {{ item().category }}</p>
-  @if (item().status === 'available') {
-    <span class="status available">ว่าง</span>
-  } @else {
-    <span class="status borrowed">ถูกยืม</span>
-  }
+  <span [class]="'status ' + item().status">{{ item().status | statusLabel }}</span>
   <button
     class="btn"
     [disabled]="item().status === 'borrowed' || inCart()"
