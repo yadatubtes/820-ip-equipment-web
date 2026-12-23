@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Equipment } from '../models/equipment';
 
 @Component({
   imports: [],
@@ -6,4 +7,15 @@ import { Component } from '@angular/core';
   styleUrl: './equipment-list.css',
   templateUrl: './equipment-list.html',
 })
-export class EquipmentList {}
+export class EquipmentList {
+  title = 'อุปกรณ์ทั้งหมด';
+
+  equipments: Equipment[] = [
+    { id: 1, name: 'กล้อง Canon EOS R50', category: 'กล้อง', status: 'available' },
+    { id: 2, name: 'ขาตั้งกล้อง', category: 'กล้อง', status: 'borrowed' },
+    { id: 3, name: 'โปรเจกเตอร์ Epson', category: 'นำเสนอ', status: 'available' },
+    { id: 4, name: 'ไมโครโฟนไร้สาย', category: 'เสียง', status: 'available' },
+    { id: 5, name: 'Arduino Uno Kit', category: 'อิเล็กทรอนิกส์', status: 'borrowed' },
+    { id: 6, name: 'โน้ตบุ๊ก', category: 'คอมพิวเตอร์', status: 'available' },
+  ];
+}

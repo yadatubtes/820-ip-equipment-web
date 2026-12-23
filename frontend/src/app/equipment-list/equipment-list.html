@@ -1,2 +1,13 @@
-<h1>อุปกรณ์ทั้งหมด</h1>
-<p>รายการอุปกรณ์จะแสดงตรงนี้ (P3)</p>
+<h1>{{ title }}</h1>
+
+<p>มีอุปกรณ์ทั้งหมด {{ equipments.length }} ชิ้น</p>
+
+<section class="card-grid">
+  @for (item of equipments; track item.id) {
+    <article class="card" [title]="'รหัสอุปกรณ์ ' + item.id">
+      <h2>{{ item.name }}</h2>
+      <p class="category">หมวด: {{ item.category }}</p>
+      <span class="status">{{ item.status }}</span>
+    </article>
+  }
+</section>
