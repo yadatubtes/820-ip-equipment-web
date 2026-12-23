@@ -18,4 +18,12 @@ export class EquipmentList {
     { id: 5, name: 'Arduino Uno Kit', category: 'อิเล็กทรอนิกส์', status: 'borrowed' },
     { id: 6, name: 'โน้ตบุ๊ก', category: 'คอมพิวเตอร์', status: 'available' },
   ];
+
+  get availableCount(): number {
+    return this.equipments.filter((item) => item.status === 'available').length;
+  }
+
+  toggle(item: Equipment): void {
+    item.status = item.status === 'available' ? 'borrowed' : 'available';
+  }
 }
