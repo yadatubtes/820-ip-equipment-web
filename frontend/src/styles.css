@@ -1,1 +1,171 @@
-/* You can add global styles to this file, and also import other style files */
+/* ---------- P3: พื้นฐาน ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Sarabun", Tahoma, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+}
+
+.site-header {
+  background: #1f4e79;
+  padding: 12px 24px;
+}
+
+.site-header a {
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.category {
+  color: #666;
+  margin: 0 0 12px;
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.available {
+  background: #d4edda;
+  color: #1e7b34;
+}
+
+.borrowed {
+  background: #f8d7da;
+  color: #a12a35;
+}
+
+.site-footer {
+  text-align: center;
+  color: #888;
+  padding: 24px;
+}
+
+/* ---------- P4: Flexbox และ Grid ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ---------- P5: Responsive ---------- */
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* ---------- W02-P3: แถบค้นหา ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 8px 12px;
+  font: inherit;
+  border: 1px solid #c5ced8;
+  border-radius: 6px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ---------- W02-P4: สรุปจำนวน ---------- */
+.summary {
+  color: #555;
+  font-weight: bold;
+}
+
+/* ---------- W02-P5: ปุ่มยืม/คืน ---------- */
+.btn {
+  display: block;
+  margin-top: 12px;
+  padding: 6px 16px;
+  font: inherit;
+  color: white;
+  background: #1f4e79;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #163a5a;
+}
+
+/* ---------- W03-P1: ข้อความสถานะ ---------- */
+.message {
+  grid-column: 1 / -1;
+  padding: 32px;
+  text-align: center;
+  color: #666;
+  background: white;
+  border: 1px dashed #c5ced8;
+  border-radius: 8px;
+}
+
+.message.error {
+  color: #a12a35;
+  background: #fdf0f1;
+  border-color: #f1b8be;
+}
