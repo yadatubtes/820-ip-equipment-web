@@ -12,7 +12,7 @@
 
 <section class="card-grid">
   @for (item of filtered; track item.id) {
-    <app-equipment-card [item]="item" />
+    <app-equipment-card [item]="item" (add)="onAdd($event)" />
   } @empty {
     <p class="message">ไม่พบอุปกรณ์ที่ค้นหา</p>
   }

@@ -2,3 +2,8 @@
   background: #eceff2;
   color: #777;
 }
+
+.btn:disabled {
+  background: #9aa5b1;
+  cursor: not-allowed;
+}

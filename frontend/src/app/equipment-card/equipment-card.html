@@ -10,4 +10,11 @@
   } @else {
     <span class="status borrowed">ถูกยืม</span>
   }
+  <button
+    class="btn"
+    [disabled]="item().status === 'borrowed'"
+    (click)="add.emit(item())"
+  >
+    เพิ่มในรายการยืม
+  </button>
 </article>
